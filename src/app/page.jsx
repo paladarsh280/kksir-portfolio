@@ -6,7 +6,8 @@ import { Mail, Linkedin, ArrowRight } from "lucide-react"
 import Header from "./components/Header"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
-import { sanitizeHTML as sanitizeBioHtml } from "../utils/security"
+import { bioToHtml, sanitizeBioHtml } from "@/utils/richText"
+import { formatPhone } from "@/utils/phone"
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -67,7 +68,7 @@ export default function Home() {
               <div className="hidden md:block absolute top-1 right-6 lg:top-5 lg:right-8 bg-white rounded-lg p-5 lg:p-6 shadow-xl border border-gray-200 w-2/6 lg:w-3/12">
                 <div className="border-b border-gray-200 pb-3 mb-3">
                   <h3 className="text-base md:text-lg font-semibold text-[#064A6E] leading-tight">
-                    {userData.user.designation1 || "Your Name Here"}
+                    {userData.user.designation1 || "Your Designation Here"}
                   </h3>
                 </div>
 
@@ -89,7 +90,7 @@ export default function Home() {
                   </p>
                   <p className="text-gray-700 flex flex-col">
                     <span className="font-semibold text-gray-800 mb-0.5">Phone</span>
-                    <span className="text-gray-600">(+91){userData.user.phoneNumber || " XXXXXXXXXX"}</span>
+                    <span className="text-gray-600">{formatPhone(userData.user.phoneNumber) || "(+91) XXXXXXXXXX"}</span>
                   </p>
                 </div>
 
@@ -160,12 +161,10 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="prose prose-sm sm:prose-base max-w-none">
-            <div
-              className="text-gray-800 text-sm sm:text-base leading-relaxed mb-4"
-              dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(userData.user.bio || "") }}
-            />
-          </div>
+          <div
+            className="bio-content max-w-none text-gray-800 text-sm sm:text-base leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(bioToHtml(userData.user.bio)) }}
+          />
         </section>
       </main>
 

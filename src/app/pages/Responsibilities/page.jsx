@@ -3,6 +3,7 @@ import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ChevronRight, Briefcase } from "lucide-react"
 import Link from "next/link"
+import { sanitizeExternalHtml } from "@/utils/sanitizeHtml"
 
 const textAnimation = {
   hidden: { opacity: 0, y: 20 },
@@ -17,7 +18,8 @@ const ResponsibilitiesPage = () => {
     const getData = async () => {
       try {
         setIsLoading(true)
-        const resData = await fetch(`https://nitjsr.ac.in/backend/api/people/responsibility?id=CS103`)
+        const resData = await fetch("/api/nitjsr/responsibilities")
+        if (!resData.ok) throw new Error("Failed to load responsibilities")
         const result = await resData.json()
         setResponsibility(result || [])
         setIsLoading(false)
@@ -75,7 +77,7 @@ const ResponsibilitiesPage = () => {
                       <div className="flex-1">
                         <div
                           className="max-w-none responsibility-content"
-                          dangerouslySetInnerHTML={{ __html: res.ds }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeExternalHtml(res.ds) }}
                         />
                       </div>
                     </div>
