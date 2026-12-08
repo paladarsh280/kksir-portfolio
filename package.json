@@ -20,6 +20,7 @@
     "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
     "framer-motion": "^12.6.3",
+    "isomorphic-dompurify": "^3.19.0",
     "lucide-react": "^0.475.0",
     "mongoose": "^8.13.1",
     "next": "15.1.11",

@@ -6,6 +6,7 @@ import { Mail, Linkedin, ArrowRight } from "lucide-react"
 import Header from "./components/Header"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
+import { sanitizeHTML as sanitizeBioHtml } from "../utils/security"
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -160,7 +161,10 @@ export default function Home() {
           </div>
 
           <div className="prose prose-sm sm:prose-base max-w-none">
-            <p className="text-gray-800 text-sm sm:text-base leading-relaxed mb-4">{userData.user.bio}</p>
+            <div
+              className="text-gray-800 text-sm sm:text-base leading-relaxed mb-4"
+              dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(userData.user.bio || "") }}
+            />
           </div>
         </section>
       </main>

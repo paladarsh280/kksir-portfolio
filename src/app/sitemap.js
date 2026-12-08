@@ -1,18 +1,19 @@
+import connectDB from '../utils/db';
+import { ResearchPaper } from '../models/models';
+
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
-  // Fetch all research papers for dynamic sitemap
+  // Fetch all research papers for dynamic sitemap directly from DB
   let researchPapers = [];
   try {
-    const response = await fetch(`${baseUrl}/api/research-papers`, {
-      cache: 'force-cache'
-    });
-    if (response.ok) {
-      researchPapers = await response.json();
+    await connectDB();
+    if (ResearchPaper) {
+      researchPapers = await ResearchPaper.find({}).select('_id updatedAt').lean();
     }
   } catch (error) {
     console.error('Error fetching research papers for sitemap:', error);
-    // Continue with empty array if fetch fails
+    // Continue with empty array if DB fetch fails
   }
 
   // Static pages
